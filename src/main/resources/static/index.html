@@ -428,6 +428,8 @@
         <div class="col-md-6">
           <p class="link-grid-section-title mb-2">後端 / 工具</p>
           <ul class="list-unstyled mb-0">
+            <li><a href="/docs/glossary.html" data-testid="nav-glossary" target="_blank" rel="noopener"><strong>名詞小辭典</strong><span class="link-path">/docs/glossary.html</span></a>（連結列最前）</li>
+            <li><a href="/manual/%E6%93%8D%E4%BD%9C%E6%89%8B%E5%86%8A.html" data-testid="nav-manual" target="_blank" rel="noopener"><strong>操作手冊</strong><span class="link-path">/manual/</span></a>（自動截圖）</li>
             <li><a href="/actuator/health" target="_blank" rel="noopener"><strong>健康檢查</strong><span class="link-path">/actuator/health</span></a></li>
             <li><a href="/actuator/info" target="_blank" rel="noopener"><strong>應用資訊</strong><span class="link-path">/actuator/info</span></a></li>
             <li><a href="/swagger-ui.html" target="_blank" rel="noopener"><strong>Swagger UI</strong></a></li>
@@ -486,14 +488,14 @@
     <div class="card-body row g-3 align-items-end">
       <div class="col-md-4">
         <label class="form-label">username</label>
-        <input v-model="loginForm.username" class="form-control" autocomplete="username" />
+        <input v-model="loginForm.username" class="form-control" autocomplete="username" data-testid="in-username" />
       </div>
       <div class="col-md-4">
         <label class="form-label">password</label>
-        <input v-model="loginForm.password" type="password" class="form-control" autocomplete="current-password" />
+        <input v-model="loginForm.password" type="password" class="form-control" autocomplete="current-password" data-testid="in-password" />
       </div>
       <div class="col-md-4">
-        <button class="btn btn-primary w-100" @click="login" :disabled="loading">登入</button>
+        <button class="btn btn-primary w-100" @click="login" :disabled="loading" data-testid="btn-login">登入</button>
         <p class="muted small mb-0 mt-2">示範帳：demo/demo123 或 admin/admin123</p>
       </div>
     </div>
@@ -503,14 +505,14 @@
     accounts (1) ──&lt; orders &gt;── symbols (1) &nbsp;|&nbsp; orders 表只存 FK，不冗餘 owner_name / ticker
   </div>
 
-  <div v-if="message" class="alert" :class="messageType">{{ message }}</div>
+  <div v-if="message" class="alert" :class="messageType" data-testid="toast">{{ message }}</div>
 
   <div v-if="!isLoggedIn" class="alert alert-secondary">請先登入以操作帳戶／標的／委託 API。</div>
 
   <ul v-show="isLoggedIn" class="nav nav-tabs mb-3">
-    <li class="nav-item"><button class="nav-link" :class="{active: tab==='accounts'}" @click="tab='accounts'">帳戶</button></li>
-    <li class="nav-item"><button class="nav-link" :class="{active: tab==='symbols'}" @click="tab='symbols'">標的</button></li>
-    <li class="nav-item"><button class="nav-link" :class="{active: tab==='orders'}" @click="tab='orders'">委託</button></li>
+    <li class="nav-item"><button class="nav-link" :class="{active: tab==='accounts'}" @click="tab='accounts'" data-testid="tab-accounts">帳戶</button></li>
+    <li class="nav-item"><button class="nav-link" :class="{active: tab==='symbols'}" @click="tab='symbols'" data-testid="tab-symbols">標的</button></li>
+    <li class="nav-item"><button class="nav-link" :class="{active: tab==='orders'}" @click="tab='orders'" data-testid="tab-orders">委託</button></li>
   </ul>
 
   <!-- Accounts -->
@@ -521,13 +523,13 @@
         <div class="card-body">
           <div class="mb-2">
             <label class="form-label">accountNo</label>
-            <input v-model="accountForm.accountNo" class="form-control" placeholder="ACC-DEMO-001" />
+            <input v-model="accountForm.accountNo" class="form-control" placeholder="ACC-DEMO-001" data-testid="in-account-no" />
           </div>
           <div class="mb-3">
             <label class="form-label">ownerName</label>
-            <input v-model="accountForm.ownerName" class="form-control" placeholder="姓名" />
+            <input v-model="accountForm.ownerName" class="form-control" placeholder="姓名" data-testid="in-owner-name" />
           </div>
-          <button class="btn btn-success w-100" @click="createAccount" :disabled="loading">建立</button>
+          <button class="btn btn-success w-100" @click="createAccount" :disabled="loading" data-testid="btn-create-account">建立</button>
         </div>
       </div>
     </div>
@@ -535,7 +537,7 @@
       <div class="card mb-3">
         <div class="card-header">帳戶列表 · 點列查看 1→N 委託 (RDBS-004)</div>
         <div class="table-responsive">
-          <table class="table table-sm mb-0">
+          <table class="table table-sm mb-0" data-testid="accounts-table">
             <thead class="table-light">
               <tr><th>id</th><th>accountNo</th><th>ownerName</th><th></th></tr>
             </thead>
@@ -578,10 +580,10 @@
       <div class="card">
         <div class="card-header">新增標的 (RDBS-002)</div>
         <div class="card-body">
-          <div class="mb-2"><label class="form-label">ticker</label><input v-model="symbolForm.ticker" class="form-control" /></div>
-          <div class="mb-2"><label class="form-label">companyName</label><input v-model="symbolForm.companyName" class="form-control" /></div>
+          <div class="mb-2"><label class="form-label">ticker</label><input v-model="symbolForm.ticker" class="form-control" data-testid="in-ticker" /></div>
+          <div class="mb-2"><label class="form-label">companyName</label><input v-model="symbolForm.companyName" class="form-control" data-testid="in-company-name" /></div>
           <div class="mb-3"><label class="form-label">exchangeCode</label><input v-model="symbolForm.exchangeCode" class="form-control" /></div>
-          <button class="btn btn-success w-100" @click="createSymbol" :disabled="loading">建立</button>
+          <button class="btn btn-success w-100" @click="createSymbol" :disabled="loading" data-testid="btn-create-symbol">建立</button>
         </div>
       </div>
     </div>
@@ -616,14 +618,14 @@
         <div class="card-body">
           <div class="mb-2">
             <label class="form-label">account (ManyToOne)</label>
-            <select v-model.number="orderForm.accountId" class="form-select">
+            <select v-model.number="orderForm.accountId" class="form-select" data-testid="sel-order-account">
               <option :value="null" disabled>選擇帳戶</option>
               <option v-for="a in accounts" :key="a.id" :value="a.id">{{ a.accountNo }} — {{ a.ownerName }}</option>
             </select>
           </div>
           <div class="mb-2">
             <label class="form-label">symbol (ManyToOne)</label>
-            <select v-model.number="orderForm.symbolId" class="form-select">
+            <select v-model.number="orderForm.symbolId" class="form-select" data-testid="sel-order-symbol">
               <option :value="null" disabled>選擇標的</option>
               <option v-for="s in symbols" :key="s.id" :value="s.id">{{ s.ticker }} — {{ s.companyName }}</option>
             </select>
@@ -634,7 +636,7 @@
           </div>
           <div class="mb-2"><label class="form-label">quantity</label><input v-model.number="orderForm.quantity" type="number" min="1" class="form-control" /></div>
           <div class="mb-3"><label class="form-label">unitPrice</label><input v-model.number="orderForm.unitPrice" type="number" min="0.0001" step="0.01" class="form-control" /></div>
-          <button class="btn btn-success w-100" @click="createOrder" :disabled="loading">建立委託</button>
+          <button class="btn btn-success w-100" @click="createOrder" :disabled="loading" data-testid="btn-create-order">建立委託</button>
         </div>
       </div>
     </div>
@@ -645,7 +647,7 @@
           <button v-if="orderFilter" class="btn btn-sm btn-toolbar-eos" @click="clearOrderFilter">顯示全部</button>
         </div>
         <div class="table-responsive">
-          <table class="table table-sm mb-0">
+          <table class="table table-sm mb-0" data-testid="orders-table">
             <thead class="table-light">
               <tr><th>id</th><th>accountNo</th><th>ticker</th><th>side</th><th>qty</th><th>price</th></tr>
             </thead>

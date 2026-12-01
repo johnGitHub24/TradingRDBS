@@ -93,8 +93,8 @@ loadScripts(document, 'script');</script>
 </span><span class="modifiers">public class </span><span class="element-name type-name-label">Order</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block">【職責】委託單實體；串接 Account(1) 與 Symbol(1) 的 N 端。
- 【技巧】只存 <code>account_id</code>、<code>symbol_id</code> FK 及委託自身欄位（side/qty/price）。
- 【概念】3NF：非鍵欄位僅依賴主鍵 <code>id</code>，不複製帳戶名或股票名稱。</div>
+ <p>【技巧】只存 <code>account_id</code>、<code>symbol_id</code> FK 及委託自身欄位（side/qty/price）。
+ <p>【概念】3NF：非鍵欄位僅依賴主鍵 <code>id</code>，不複製帳戶名或股票名稱。</div>
 </section>
 <section class="summary">
 <ul class="summary-list">

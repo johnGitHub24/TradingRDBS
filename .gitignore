@@ -15,3 +15,9 @@ bash.exe.stackdump
 Thumbs.db
 node_modules/
 
+
+# run-manual.ps1 failure screenshots (debug only)
+docs/manual/shots/_fail-*.png
+
+# eos-minimal onboard
+.env

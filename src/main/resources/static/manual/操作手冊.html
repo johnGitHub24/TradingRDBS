@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TradingRDBS 操作手冊</title>
+<style>
+:root{--bg:#0f1720;--card:#16212d;--line:#26384a;--fg:#e6edf3;--muted:#8b9cb3;--acc:#4da3ff;--red:#ff3b30}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.7 "Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:24px}a{color:var(--acc)}code{background:#0b1218;border:1px solid var(--line);border-radius:4px;padding:0 5px;font-size:.88em}
+header.cover{border-bottom:1px solid var(--line);margin-bottom:16px}header.cover h1{margin:.2em 0 0}.muted{color:var(--muted)}
+nav.toc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 20px;margin:16px 0}nav.toc ol ol{font-size:.92em}
+table.acc{border-collapse:collapse;width:100%;margin:8px 0 20px}table.acc td,table.acc th{border:1px solid var(--line);padding:6px 10px;text-align:left}
+#overview{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:20px 0}
+.ov-chapter{border:1px dashed var(--line);border-radius:10px;padding:10px 12px}.ov-ch-title{font-weight:700;margin-bottom:8px}
+.ov-steps{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.ov-arrow,.ov-down{color:var(--acc);font-weight:700;font-size:20px}.ov-down{text-align:center;line-height:1.6}
+.ov-node{display:flex;flex-direction:column;width:170px;background:#0b1218;border:1px solid var(--line);border-radius:8px;overflow:hidden;text-decoration:none;color:var(--fg);font-size:13px}
+.ov-node:hover{border-color:var(--acc)}.ov-node img{width:100%;height:96px;object-fit:cover;object-position:top}.ov-node span{padding:4px 8px}
+.ov-state{margin-top:14px;border:1px dashed var(--line);border-radius:10px;padding:10px 12px}
+.oc-grid{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.oc-start{background:#1e3a8a;border-radius:8px;padding:8px 14px;font-weight:700;text-align:center}
+.oc-ends{display:flex;gap:10px;flex-wrap:wrap}.oc{display:flex;flex-direction:column;min-width:190px;padding:8px 14px;border-radius:10px;text-decoration:none;color:#fff;font-size:13px}
+.oc b{font-size:15px}.oc-ok{background:#2f855a}.oc-warn{background:#b45309}
+.chapter>h2{border-left:5px solid var(--acc);padding-left:10px;margin-top:40px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:18px 0}
+.step h3{margin:0 0 4px}.step .no{display:inline-block;background:var(--acc);color:#04111f;border-radius:6px;padding:0 8px;margin-right:8px;font-size:.9em}
+.purpose{color:#c9d6e3}.shot img{width:100%;border:1px solid var(--line);border-radius:8px;display:block}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}@media(max-width:860px){.cols{grid-template-columns:1fr}}
+h4{margin:12px 0 4px;color:var(--acc)}ol.callouts{list-style:none;padding-left:0}ol.callouts li{margin:6px 0;display:flex;gap:8px}
+.num{flex:none;width:24px;height:24px;border-radius:50%;background:var(--red);color:#fff;font-weight:700;font-size:13px;text-align:center;line-height:24px}
+.case{display:inline-block;background:#0b1218;border:1px solid var(--line);border-radius:999px;padding:0 10px;font-size:12px;margin:2px 0}
+footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);margin-top:40px;padding-top:12px}
+</style></head><body><div class="wrap">
+<header class="cover"><h1>TradingRDBS 操作手冊</h1><p class="muted">3NF 關聯模型 Account(1)→Order(N)→Symbol(1) ＋ JWT 登入（自動截圖）</p>
+<p class="muted">產生時間 2026/11/27 17:53:50 · 環境 <code>http://localhost:8095</code> · 截圖由 <code>docs/run-manual.ps1</code> 自動操作瀏覽器取得 · <a href="/">回 Dashboard</a></p></header>
+<h2>前置條件</h2><table class="acc"><tr><th>項目</th><th>值</th><th>說明</th></tr><tr><td>網址</td><td><code>http://localhost:8095/</code></td><td>Gradle bootRun（勿對 *Application 綠箭頭）</td></tr><tr><td>登入</td><td><code>demo / demo123</code></td><td>或 admin / admin123；前台預填 demo</td></tr><tr><td>驗證</td><td><code>check.ps1</code></td><td>單元＋整合不進本手冊</td></tr></table>
+<section id="overview"><h2>導覽圖</h2><p class="muted">依畫面使用順序排列；點任一縮圖跳到該步驟說明。</p><div class="ov-chapter"><div class="ov-ch-title">1. 開始：Demo 入口與登入卡</div><div class="ov-steps"><a class="ov-node" href="#step-overview"><img src="shots/01-overview.png" alt=""><span><b>1.1</b> 首頁全貌：Demo 入口與 OAuth 登入卡</span></a></div></div><div class="ov-down">↓</div><div class="ov-chapter"><div class="ov-ch-title">2. 3NF 主流程：登入 → 帳戶 → 標的 → 委託</div><div class="ov-steps"><a class="ov-node" href="#step-login"><img src="shots/02-login.png" alt=""><span><b>2.1</b> 登入：取得 JWT，解鎖三個分頁</span></a><span class="ov-arrow">→</span><a class="ov-node" href="#step-account"><img src="shots/03-account.png" alt=""><span><b>2.2</b> 新增帳戶（1 端）</span></a><span class="ov-arrow">→</span><a class="ov-node" href="#step-symbol"><img src="shots/04-symbol.png" alt=""><span><b>2.3</b> 新增標的（另一個 1 端）</span></a><span class="ov-arrow">→</span><a class="ov-node" href="#step-order"><img src="shots/05-order.png" alt=""><span><b>2.4</b> 新增委託（N 端：只存 FK）</span></a></div></div><div class="ov-down">↓</div><div class="ov-chapter"><div class="ov-ch-title">3. 延伸：名詞小辭典</div><div class="ov-steps"><a class="ov-node" href="#step-glossary"><img src="shots/06-glossary.png" alt=""><span><b>3.1</b> 名詞小辭典：3NF／FK／JWT 白話對照</span></a></div></div><div class="ov-state"><div class="ov-ch-title">本次實測結局（點卡片跳步驟）</div>
+    <div class="oc-grid"><span class="oc-start">JWT 登入
+→ 建帳戶／標的／委託</span><span class="ov-arrow">→</span><div class="oc-ends"><a class="oc oc-ok" href="#step-order"><b>委託已建立（FK 關聯）</b><span>order id=5</span></a></div></div></div></section>
+<nav class="toc"><h2>目錄</h2><ol><li><a href="#ch-start">1. 開始：Demo 入口與登入卡</a><ol><li><a href="#step-overview">1.1 首頁全貌：Demo 入口與 OAuth 登入卡</a></li></ol></li><li><a href="#ch-rdbs">2. 3NF 主流程：登入 → 帳戶 → 標的 → 委託</a><ol><li><a href="#step-login">2.1 登入：取得 JWT，解鎖三個分頁</a></li><li><a href="#step-account">2.2 新增帳戶（1 端）</a></li><li><a href="#step-symbol">2.3 新增標的（另一個 1 端）</a></li><li><a href="#step-order">2.4 新增委託（N 端：只存 FK）</a></li></ol></li><li><a href="#ch-learn">3. 延伸：名詞小辭典</a><ol><li><a href="#step-glossary">3.1 名詞小辭典：3NF／FK／JWT 白話對照</a></li></ol></li></ol></nav>
+<section class="chapter" id="ch-start"><h2>1. 開始：Demo 入口與登入卡</h2>
+    <article class="step" id="step-overview">
+  <h3><span class="no">1.1</span>首頁全貌：Demo 入口與 OAuth 登入卡</h3>
+  <p class="purpose">未登入時只看得到登入卡；所有業務 API 都要帶 Bearer JWT。</p>
+  <a class="shot" href="shots/01-overview.png" target="_blank"><img src="shots/01-overview.png" alt="首頁全貌：Demo 入口與 OAuth 登入卡" loading="lazy"></a>
+  <div class="cols">
+    <div><h4>畫面標註</h4><ol class="callouts"><li><span class="num">1</span>服務狀態：health UP</li><li><span class="num">2</span>名詞小辭典（連結列最前）</li><li><span class="num">3</span>操作手冊：開啟本截圖教學</li><li><span class="num">4</span>username（預填 demo）</li><li><span class="num">5</span>登入：POST /api/v1/auth/login 取 Bearer JWT</li></ol></div>
+    <div><h4>操作步驟</h4><ol><li>開啟 http://localhost:8095/</li><li>確認 health UP</li><li>帳密預填 demo / demo123</li></ol><h4>預期結果</h4><p>首頁載入；登入卡可見，三個分頁尚未出現。</p>
+      <h4>API／驗收案例</h4><p><code>GET /actuator/health</code></p><p><span class="case">AUTH-001</span></p></div>
+  </div>
+</article></section>
+<section class="chapter" id="ch-rdbs"><h2>2. 3NF 主流程：登入 → 帳戶 → 標的 → 委託</h2>
+    <article class="step" id="step-login">
+  <h3><span class="no">2.1</span>登入：取得 JWT，解鎖三個分頁</h3>
+  <p class="purpose">登入成功後 token 存 localStorage，後續 fetch 自動帶 Authorization。</p>
+  <a class="shot" href="shots/02-login.png" target="_blank"><img src="shots/02-login.png" alt="登入：取得 JWT，解鎖三個分頁" loading="lazy"></a>
+  <div class="cols">
+    <div><h4>畫面標註</h4><ol class="callouts"><li><span class="num">1</span>帳戶分頁（登入成功後出現）</li><li><span class="num">2</span>標的分頁</li><li><span class="num">3</span>委託分頁</li><li><span class="num">4</span>已登入使用者（demo）</li></ol></div>
+    <div><h4>操作步驟</h4><ol><li>按「登入」</li><li>看到「歡迎 demo」與三個分頁</li></ol><h4>預期結果</h4><p>登入卡消失，出現帳戶／標的／委託分頁。</p>
+      <h4>API／驗收案例</h4><p><code>POST /api/v1/auth/login → 200 { token }</code></p><p><span class="case">AUTH-001</span> <span class="case">AUTH-002</span></p></div>
+  </div>
+</article>
+<article class="step" id="step-account">
+  <h3><span class="no">2.2</span>新增帳戶（1 端）</h3>
+  <p class="purpose">Account 是 1 端；owner_name 只存在 accounts 表，不會重複寫進 orders。</p>
+  <a class="shot" href="shots/03-account.png" target="_blank"><img src="shots/03-account.png" alt="新增帳戶（1 端）" loading="lazy"></a>
+  <div class="cols">
+    <div><h4>畫面標註</h4><ol class="callouts"><li><span class="num">1</span>accountNo：ACC-MAN-223071（每次唯一）</li><li><span class="num">2</span>建立帳戶</li><li><span class="num">3</span>帳戶列表：新帳戶出現在表中</li></ol></div>
+    <div><h4>操作步驟</h4><ol><li>在「帳戶」分頁填 accountNo／ownerName</li><li>按「建立」</li></ol><h4>預期結果</h4><p>toast「帳戶已建立」；id=3。</p>
+      <h4>API／驗收案例</h4><p><code>POST /api/v1/accounts → 201</code></p><p><span class="case">RDBS-001</span></p></div>
+  </div>
+</article>
+<article class="step" id="step-symbol">
+  <h3><span class="no">2.3</span>新增標的（另一個 1 端）</h3>
+  <p class="purpose">Symbol 獨立成表；多筆委託共用同一標的（N→1），公司名只存一份。</p>
+  <a class="shot" href="shots/04-symbol.png" target="_blank"><img src="shots/04-symbol.png" alt="新增標的（另一個 1 端）" loading="lazy"></a>
+  <div class="cols">
+    <div><h4>畫面標註</h4><ol class="callouts"><li><span class="num">1</span>ticker：MAN223071（每次唯一）</li><li><span class="num">2</span>建立標的</li></ol></div>
+    <div><h4>操作步驟</h4><ol><li>切到「標的」分頁</li><li>填 ticker／companyName</li><li>按「建立」</li></ol><h4>預期結果</h4><p>toast「標的已建立」；ticker=MAN223071。</p>
+      <h4>API／驗收案例</h4><p><code>POST /api/v1/symbols → 201</code></p><p><span class="case">RDBS-002</span></p></div>
+  </div>
+</article>
+<article class="step" id="step-order">
+  <h3><span class="no">2.4</span>新增委託（N 端：只存 FK）</h3>
+  <p class="purpose">orders 表只存 account_id／symbol_id；列表上的 accountNo／ticker 是 join 出來的（3NF）。</p>
+  <a class="shot" href="shots/05-order.png" target="_blank"><img src="shots/05-order.png" alt="新增委託（N 端：只存 FK）" loading="lazy"></a>
+  <div class="cols">
+    <div><h4>畫面標註</h4><ol class="callouts"><li><span class="num">1</span>account（ManyToOne）：選剛建的帳戶</li><li><span class="num">2</span>symbol（ManyToOne）：選剛建的標的</li><li><span class="num">3</span>建立委託</li><li><span class="num">4</span>委託列表：join 出 accountNo／ticker</li></ol></div>
+    <div><h4>操作步驟</h4><ol><li>切到「委託」分頁</li><li>下拉選帳戶與標的</li><li>按「建立委託」</li></ol><h4>預期結果</h4><p>toast「委託已建立」；order id=5。</p>
+      <h4>API／驗收案例</h4><p><code>POST /api/v1/orders → 201；GET /api/v1/orders</code></p><p><span class="case">RDBS-003</span> <span class="case">RDBS-004</span></p></div>
+  </div>
+</article></section>
+<section class="chapter" id="ch-learn"><h2>3. 延伸：名詞小辭典</h2>
+    <article class="step" id="step-glossary">
+  <h3><span class="no">3.1</span>名詞小辭典：3NF／FK／JWT 白話對照</h3>
+  <p class="purpose">看不懂畫面名詞時，回首頁連結列最前的「名詞小辭典」。</p>
+  <a class="shot" href="shots/06-glossary.png" target="_blank"><img src="shots/06-glossary.png" alt="名詞小辭典：3NF／FK／JWT 白話對照" loading="lazy"></a>
+  <div class="cols">
+    <div><h4>畫面標註</h4><ol class="callouts"><li><span class="num">1</span>名詞小辭典（/docs/glossary.html）</li><li><span class="num">2</span>本倉名詞白話表</li></ol></div>
+    <div><h4>操作步驟</h4><ol><li>首頁點「名詞小辭典」</li><li>對照表格白話說明</li></ol><h4>預期結果</h4><p>顯示名詞表。</p>
+      <h4>API／驗收案例</h4><p><code>GET /docs/glossary.html（靜態）</code></p><p><span class="muted">—</span></p></div>
+  </div>
+</article></section>
+<footer><p>重新產生：先 Gradle <code>bootRun</code>（:8095），再執行 <code>.\docs\run-manual.ps1</code>；之後重新 <code>bootRun</code>（或 <code>processResources</code>）前台「操作手冊」就是新版。劇本在 <code>docs/manual/flows.mjs</code>；畫面元素改名時產生會失敗並留下 <code>shots/_fail-*.png</code>。</p>
+<p>ID、金額等數字是本次執行時抓到的值，每次重跑會不同。</p></footer>
+</div></body></html>

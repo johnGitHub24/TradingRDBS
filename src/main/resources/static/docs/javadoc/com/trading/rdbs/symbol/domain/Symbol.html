@@ -93,8 +93,8 @@ loadScripts(document, 'script');</script>
 </span><span class="modifiers">public class </span><span class="element-name type-name-label">Symbol</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block">【職責】可交易標的（股票代碼）實體；3NF 中標的屬性只依賴 <code>id</code>。
- 【技巧】<code>ticker</code> 為業務唯一鍵；<code>company_name</code>、<code>exchange_code</code> 直接依賴主鍵。
- 【概念】不在 <code>orders</code> 表冗餘 <code>ticker</code>／<code>company_name</code>。</div>
+ <p>【技巧】<code>ticker</code> 為業務唯一鍵；<code>company_name</code>、<code>exchange_code</code> 直接依賴主鍵。
+ <p>【概念】不在 <code>orders</code> 表冗餘 <code>ticker</code>／<code>company_name</code>。</div>
 </section>
 <section class="summary">
 <ul class="summary-list">

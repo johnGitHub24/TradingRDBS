@@ -1,8 +1,5 @@
 {
-  "name": "trading-rdbs-ui-smoke",
+  "name": "eos-ui-smoke-puppeteer",
   "private": true,
-  "description": "Puppeteer for docs/scripts/run-ui-smoke.ps1",
-  "dependencies": {
-    "puppeteer": "24.42.0"
-  }
+  "dependencies": { "puppeteer": "24.42.0" }
 }

@@ -93,8 +93,8 @@ loadScripts(document, 'script');</script>
 </span><span class="modifiers">public class </span><span class="element-name type-name-label">Account</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block">【職責】交易帳戶實體；3NF 中帳戶屬性只依賴 <code>id</code>。
- 【技巧】<code>@OneToMany(mappedBy="account")</code> 為 1 端；訂單表以 <code>account_id</code> FK 指向此表。
- 【概念】不在 <code>orders</code> 表冗餘 <code>owner_name</code>——避免違反 3NF 的遞移相依。</div>
+ <p>【技巧】<code>@OneToMany(mappedBy="account")</code> 為 1 端；訂單表以 <code>account_id</code> FK 指向此表。
+ <p>【概念】不在 <code>orders</code> 表冗餘 <code>owner_name</code>——避免違反 3NF 的遞移相依。</div>
 </section>
 <section class="summary">
 <ul class="summary-list">
