@@ -41,7 +41,7 @@
 </td>
 <td>
 <div class="infoBox" id="duration">
-<div class="counter">2.093s</div>
+<div class="counter">1.582s</div>
 <p>duration</p>
 </div>
 </td>
@@ -84,25 +84,25 @@
 <tr>
 <td class="success">AUTH-001 token grants access to accounts API</td>
 <td class="success">accounts_withBearerToken_returns200()</td>
-<td class="success">1.637s</td>
+<td class="success">1.306s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
 <td class="success">AUTH-002 protected API without token returns 401</td>
 <td class="success">accounts_withoutToken_returns401()</td>
-<td class="success">0.036s</td>
+<td class="success">0.018s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
 <td class="success">AUTH-002 bad credentials returns 401</td>
 <td class="success">login_badCredentials_returns401()</td>
-<td class="success">0.275s</td>
+<td class="success">0.115s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
 <td class="success">AUTH-001 login returns Bearer token</td>
 <td class="success">login_validCredentials_returnsJwt()</td>
-<td class="success">0.145s</td>
+<td class="success">0.143s</td>
 <td class="success">passed</td>
 </tr>
 </table>
@@ -110,8 +110,8 @@
 <div id="tab1" class="tab">
 <h2>Standard output</h2>
 <span class="code">
-<pre>17:36:41.529 [Test worker] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.trading.rdbs.integration.AuthIntegrationTest]: AuthIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-17:36:42.123 [Test worker] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.trading.rdbs.TradingRdbsApplication for test class com.trading.rdbs.integration.AuthIntegrationTest
+<pre>13:48:31.500 [Test worker] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.trading.rdbs.integration.AuthIntegrationTest]: AuthIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+13:48:31.777 [Test worker] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.trading.rdbs.TradingRdbsApplication for test class com.trading.rdbs.integration.AuthIntegrationTest
 
   .   ____          _            __ _ _
  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
@@ -121,30 +121,30 @@
  =========|_|==============|___/=/_/_/_/
  :: Spring Boot ::                (v3.2.2)
 
-2026-11-27T17:36:43.413+08:00  INFO 41036 --- [trading-rdbs] [    Test worker] c.t.r.integration.AuthIntegrationTest    : Starting AuthIntegrationTest using Java 21.0.12 with PID 41036 (started by Peng in D:\SouceDemo\RemoteSpringBoot\TradingRDBS)
-2026-11-27T17:36:43.417+08:00  INFO 41036 --- [trading-rdbs] [    Test worker] c.t.r.integration.AuthIntegrationTest    : The following 1 profile is active: &quot;test&quot;
-2026-11-27T17:36:46.591+08:00  INFO 41036 --- [trading-rdbs] [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
-2026-11-27T17:36:46.871+08:00  INFO 41036 --- [trading-rdbs] [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 262 ms. Found 4 JPA repository interfaces.
-2026-11-27T17:36:50.084+08:00  INFO 41036 --- [trading-rdbs] [    Test worker] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
-2026-11-27T17:36:50.190+08:00  INFO 41036 --- [trading-rdbs] [    Test worker] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.4.1.Final
-2026-11-27T17:36:50.253+08:00  INFO 41036 --- [trading-rdbs] [    Test worker] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
-2026-11-27T17:36:50.647+08:00  INFO 41036 --- [trading-rdbs] [    Test worker] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
-2026-11-27T17:36:50.683+08:00  INFO 41036 --- [trading-rdbs] [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
-2026-11-27T17:36:51.033+08:00  INFO 41036 --- [trading-rdbs] [    Test worker] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:rdbs user=SA
-2026-11-27T17:36:51.038+08:00  INFO 41036 --- [trading-rdbs] [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
-2026-11-27T17:36:54.376+08:00  INFO 41036 --- [trading-rdbs] [    Test worker] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
-2026-11-27T17:36:54.870+08:00  INFO 41036 --- [trading-rdbs] [    Test worker] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
-2026-11-27T17:36:57.196+08:00  INFO 41036 --- [trading-rdbs] [    Test worker] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
-2026-11-27T17:37:00.264+08:00  INFO 41036 --- [trading-rdbs] [    Test worker] o.s.b.a.w.s.WelcomePageHandlerMapping    : Adding welcome page: class path resource [static/index.html]
-2026-11-27T17:37:01.264+08:00  INFO 41036 --- [trading-rdbs] [    Test worker] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoint(s) beneath base path '/actuator'
-2026-11-27T17:37:01.556+08:00  INFO 41036 --- [trading-rdbs] [    Test worker] o.s.s.web.DefaultSecurityFilterChain     : Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@1e954b94, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@67b920c9, org.springframework.security.web.context.SecurityContextHolderFilter@1bdf7cd4, org.springframework.security.web.header.HeaderWriterFilter@5f38dc75, org.springframework.web.filter.CorsFilter@398f97ae, org.springframework.security.web.authentication.logout.LogoutFilter@3746135b, com.trading.rdbs.auth.security.JwtAuthenticationFilter@25297d52, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@49924fc6, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@56297b5f, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@2583418c, org.springframework.security.web.session.SessionManagementFilter@4835e10a, org.springframework.security.web.access.ExceptionTranslationFilter@5cffd11d, org.springframework.security.web.access.intercept.AuthorizationFilter@3cfd9459]
-2026-11-27T17:37:02.822+08:00  INFO 41036 --- [trading-rdbs] [    Test worker] o.s.b.a.h2.H2ConsoleAutoConfiguration    : H2 console available at '/h2-console'. Database available at 'jdbc:h2:mem:rdbs'
-2026-11-27T17:37:03.011+08:00  INFO 41036 --- [trading-rdbs] [    Test worker] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
-2026-11-27T17:37:03.012+08:00  INFO 41036 --- [trading-rdbs] [    Test worker] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
-2026-11-27T17:37:03.016+08:00  INFO 41036 --- [trading-rdbs] [    Test worker] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
-2026-11-27T17:37:03.293+08:00  INFO 41036 --- [trading-rdbs] [    Test worker] c.t.r.integration.AuthIntegrationTest    : Started AuthIntegrationTest in 20.691 seconds (process running for 25.372)
-2026-11-27T17:37:04.098+08:00  INFO 41036 --- [trading-rdbs] [    Test worker] com.trading.rdbs.config.AuthDataSeeder   : AuthDataSeeder: seeded admin=admin demo=demo
-2026-11-27T17:37:04.159+08:00  INFO 41036 --- [trading-rdbs] [    Test worker] com.trading.rdbs.config.DataSeeder       : DataSeeder: 2 accounts, 3 symbols, 4 orders.
+2026-12-02T13:48:32.616+08:00  INFO 16540 --- [trading-rdbs] [    Test worker] c.t.r.integration.AuthIntegrationTest    : Starting AuthIntegrationTest using Java 21.0.12 with PID 16540 (started by Peng in D:\SouceDemo\RemoteSpringBoot\TradingRDBS)
+2026-12-02T13:48:32.619+08:00  INFO 16540 --- [trading-rdbs] [    Test worker] c.t.r.integration.AuthIntegrationTest    : The following 1 profile is active: &quot;test&quot;
+2026-12-02T13:48:34.949+08:00  INFO 16540 --- [trading-rdbs] [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-02T13:48:35.086+08:00  INFO 16540 --- [trading-rdbs] [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 122 ms. Found 4 JPA repository interfaces.
+2026-12-02T13:48:36.894+08:00  INFO 16540 --- [trading-rdbs] [    Test worker] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-02T13:48:36.960+08:00  INFO 16540 --- [trading-rdbs] [    Test worker] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.4.1.Final
+2026-12-02T13:48:37.008+08:00  INFO 16540 --- [trading-rdbs] [    Test worker] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-12-02T13:48:37.269+08:00  INFO 16540 --- [trading-rdbs] [    Test worker] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-02T13:48:37.298+08:00  INFO 16540 --- [trading-rdbs] [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-02T13:48:37.542+08:00  INFO 16540 --- [trading-rdbs] [    Test worker] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:rdbs user=SA
+2026-12-02T13:48:37.553+08:00  INFO 16540 --- [trading-rdbs] [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-02T13:48:39.194+08:00  INFO 16540 --- [trading-rdbs] [    Test worker] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-02T13:48:39.320+08:00  INFO 16540 --- [trading-rdbs] [    Test worker] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-02T13:48:40.463+08:00  INFO 16540 --- [trading-rdbs] [    Test worker] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-02T13:48:42.232+08:00  INFO 16540 --- [trading-rdbs] [    Test worker] o.s.b.a.w.s.WelcomePageHandlerMapping    : Adding welcome page: class path resource [static/index.html]
+2026-12-02T13:48:42.989+08:00  INFO 16540 --- [trading-rdbs] [    Test worker] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoint(s) beneath base path '/actuator'
+2026-12-02T13:48:43.229+08:00  INFO 16540 --- [trading-rdbs] [    Test worker] o.s.s.web.DefaultSecurityFilterChain     : Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@4bb5ba10, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@7ce3c0cc, org.springframework.security.web.context.SecurityContextHolderFilter@5df744d4, org.springframework.security.web.header.HeaderWriterFilter@5985102f, org.springframework.web.filter.CorsFilter@3a9c5f14, org.springframework.security.web.authentication.logout.LogoutFilter@7c1e569, com.trading.rdbs.auth.security.JwtAuthenticationFilter@3b6f7ab3, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@195f46f1, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@2e0e1acf, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@16066bf4, org.springframework.security.web.session.SessionManagementFilter@bb510b, org.springframework.security.web.access.ExceptionTranslationFilter@4837c56d, org.springframework.security.web.access.intercept.AuthorizationFilter@731d35b0]
+2026-12-02T13:48:44.426+08:00  INFO 16540 --- [trading-rdbs] [    Test worker] o.s.b.a.h2.H2ConsoleAutoConfiguration    : H2 console available at '/h2-console'. Database available at 'jdbc:h2:mem:rdbs'
+2026-12-02T13:48:44.639+08:00  INFO 16540 --- [trading-rdbs] [    Test worker] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-02T13:48:44.642+08:00  INFO 16540 --- [trading-rdbs] [    Test worker] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-02T13:48:44.646+08:00  INFO 16540 --- [trading-rdbs] [    Test worker] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 4 ms
+2026-12-02T13:48:44.766+08:00  INFO 16540 --- [trading-rdbs] [    Test worker] c.t.r.integration.AuthIntegrationTest    : Started AuthIntegrationTest in 12.755 seconds (process running for 15.048)
+2026-12-02T13:48:45.147+08:00  INFO 16540 --- [trading-rdbs] [    Test worker] com.trading.rdbs.config.DataSeeder       : DataSeeder: 2 accounts, 3 symbols, 4 orders.
+2026-12-02T13:48:45.385+08:00  INFO 16540 --- [trading-rdbs] [    Test worker] com.trading.rdbs.config.AuthDataSeeder   : AuthDataSeeder: seeded admin=admin demo=demo
 </pre>
 </span>
 </div>
@@ -166,7 +166,7 @@ WARNING: Dynamic loading of agents will be disallowed by default in a future rel
 <input id="line-wrapping-toggle" type="checkbox" autocomplete="off"/>
 </label>
 </div>Generated by 
-<a href="http://www.gradle.org">Gradle 8.5</a> at 2026年11月27日 下午5:37:11</p>
+<a href="http://www.gradle.org">Gradle 8.5</a> at 2026年12月2日 下午1:48:51</p>
 </div>
 </div>
 </body>

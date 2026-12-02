@@ -17,6 +17,7 @@
 - **Demo-ready：** `bootRun` → `docs/scripts/run-release-gate.ps1`；UI Smoke `/test/runner.html`
 - 驗證入口：`.\scripts\check.ps1`（`gradlew check`＝unit + integration）
 - 本機 Demo：IntelliJ／Gradle `bootRun`（**勿**對 `*Application` 綠箭頭）→ 見 EOS `intellij-bootRun-portable.md`、[`docs/IntelliJ-IDE-啟動設定.md`](docs/IntelliJ-IDE-啟動設定.md)
+- **機密＝`.env`：** `env.example`（進 git）＋`scripts/init-env.ps1`；`bootRun` 依賴 `initEnv` 自動產生；yml `${APP_JWT_SECRET}`／`${ADMIN_PASSWORD}`／`${DEMO_PASSWORD}` 無預設；測試以 Gradle `testEnv` 注入假值（EOS `security.md` §機密與 `.env` SOP）
 
 ## 本專案專屬
 

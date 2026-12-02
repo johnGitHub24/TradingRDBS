@@ -17,6 +17,7 @@
 - **Demo-ready：** `bootRun` → `docs/scripts/run-release-gate.ps1`；UI Smoke `/test/runner.html`
 - 驗證入口：`.\scripts\check.ps1`（`gradlew check`＝unit + integration）
 - 本機 Demo：IntelliJ／Gradle `bootRun`（**勿**對 `*Application` 綠箭頭）→ http://localhost:8095
+- **機密＝`.env`：** `env.example`＋`scripts/init-env.ps1`；`bootRun` 自動 `initEnv`；yml 無機密預設（EOS `security.md` §機密與 `.env` SOP）
 
 ## 本專案專屬
 

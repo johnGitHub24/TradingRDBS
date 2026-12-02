@@ -2,6 +2,9 @@ server:
   port: 8095
 
 spring:
+  # 機密＝.env（EOS security.md §機密與 .env SOP）：optional＝無檔不報錯；OS 環境變數優先於 .env
+  config:
+    import: optional:file:./.env[.properties],optional:file:../.env[.properties]
   application:
     name: trading-rdbs
   datasource:
@@ -27,16 +30,18 @@ management:
       exposure:
         include: health,info
 
+# A 級機密：JWT 簽章密鑰一律來自 .env／環境變數（無預設值＝缺值即啟動失敗；HS256 至少 32 字元）。
+# B 級 Demo 帳密：ADMIN_PASSWORD／DEMO_PASSWORD 來自 .env（示範值見 env.example）。
 app:
   jwt:
-    secret: ${JWT_SECRET:TradingRDBS-dev-jwt-secret-at-least-32-bytes-long}
+    secret: ${APP_JWT_SECRET}
     expiration-ms: ${JWT_EXPIRATION_MS:3600000}
   admin:
     username: ${ADMIN_USERNAME:admin}
-    password: ${ADMIN_PASSWORD:admin123}
+    password: ${ADMIN_PASSWORD}
   demo:
     username: ${DEMO_USERNAME:demo}
-    password: ${DEMO_PASSWORD:demo123}
+    password: ${DEMO_PASSWORD}
 
 startup:
   info:
