@@ -1,4 +1,4 @@
-﻿# All hidden files/dirs - local only (exception: this file)
+# All hidden files/dirs - local only (exception: this file)
 .*
 !.gitignore
 
@@ -21,3 +21,5 @@ docs/manual/shots/_fail-*.png
 
 # eos-minimal onboard
 .env
+# 測試報告：check 每次重產，不進版控（EOS 統一規則）
+**/static/docs/reports/
