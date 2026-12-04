@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TradingRDBS 規格書</title>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <style>
+    :root {
+      --bg:#0f1419; --surface:#1a2332; --surface2:#243044; --border:#2d3a4f;
+      --text:#e6edf3; --muted:#8b9cb3; --accent:#3b82f6; --accent2:#10b981; --warn:#f59e0b;
+    }
+    * { box-sizing:border-box; }
+    body {
+      margin:0; font-family:"Segoe UI","Microsoft JhengHei",sans-serif;
+      background:var(--bg); color:var(--text); line-height:1.65;
+    }
+    .bar {
+      position:sticky; top:0; z-index:10;
+      display:flex; flex-wrap:wrap; align-items:center; gap:0.75rem;
+      padding:0.75rem 1.25rem; background:var(--surface);
+      border-bottom:1px solid var(--border);
+    }
+    .bar a { color:var(--accent); text-decoration:none; }
+    .bar .src { color:var(--muted); font-size:0.85rem; }
+    .bar .badge {
+      font-size:0.75rem; color:var(--warn); border:1px solid var(--warn);
+      border-radius:4px; padding:0.1rem 0.45rem;
+    }
+    main { max-width:880px; margin:0 auto; padding:1.5rem 1.25rem 3rem; }
+    h1,h2,h3,h4 { line-height:1.3; }
+    h1 { font-size:1.7rem; border-bottom:2px solid var(--accent); padding-bottom:0.4rem; }
+    h2 { font-size:1.3rem; margin-top:1.75rem; border-bottom:1px solid var(--border); padding-bottom:0.3rem; }
+    h3 { font-size:1.1rem; margin-top:1.25rem; color:var(--accent2); }
+    a { color:var(--accent); }
+    code, pre { font-family:Consolas,"Courier New",monospace; }
+    code { background:var(--surface2); padding:0.1rem 0.35rem; border-radius:4px; font-size:0.9em; }
+    pre { background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:1rem; overflow-x:auto; }
+    pre code { background:transparent; padding:0; }
+    table { border-collapse:collapse; width:100%; margin:1rem 0; font-size:0.92rem; }
+    th, td { border:1px solid var(--border); padding:0.45rem 0.65rem; text-align:left; }
+    th { background:var(--surface2); }
+    blockquote {
+      margin:1rem 0; padding:0.5rem 0.9rem; border-left:3px solid var(--warn);
+      background:var(--surface2); color:var(--muted);
+    }
+    .mermaid { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:1rem; overflow-x:auto; }
+    hr { border:none; border-top:1px solid var(--border); margin:1.5rem 0; }
+    footer { max-width:880px; margin:0 auto; padding:0 1.25rem 2rem; color:var(--muted); font-size:0.8rem; }
+  </style>
+</head>
+<body>
+  <div class="bar">
+    <a href="docs/codeGraphic.html">← CodeGraphic</a>
+    <span class="badge">companion HTML</span>
+    <span class="src">來源（權威）：TradingRDBS 規格書.md</span>
+  </div>
+  <main>
+<h1>TradingRDBS 規格書</h1>
+<h2>1. 目的</h2>
+<p>練習 <strong>關聯式資料庫正規化（至第三正規化 3NF）</strong> 與 <strong>JPA 1→N→1 映射</strong>。</p>
+<h2>2. 領域模型</h2>
+<table>
+<thead>
+<tr>
+  <th>實體</th>
+  <th>說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Account</td>
+  <td>交易帳戶</td>
+</tr>
+<tr>
+  <td>Order</td>
+  <td>委託單（N 端，連接 Account 與 Symbol）</td>
+</tr>
+<tr>
+  <td>Symbol</td>
+  <td>可交易標的（股票代碼）</td>
+</tr>
+</tbody>
+</table>
+<p>關聯：</p>
+<ul>
+<li>Account <strong>1 — N</strong> Order</li>
+<li>Symbol <strong>1 — N</strong> Order</li>
+</ul>
+<h2>3. 第三正規化（3NF）</h2>
+<ol>
+<li><strong>1NF</strong>：欄位原子性（無重複群組）</li>
+<li><strong>2NF</strong>：非鍵欄位完全依賴主鍵（使用 surrogate <code>id</code>）</li>
+<li><strong>3NF</strong>：非鍵欄位不遞移依賴其他非鍵欄位</li>
+</ol>
+<h3>反模式（本專案刻意不做）</h3>
+<p>在 <code>orders</code> 表同時存 <code>owner_name</code>、<code>ticker</code>、<code>company_name</code>：</p>
+<ul>
+<li><code>owner_name</code> 依賴 <code>account_no</code> 而非 <code>order.id</code> → 違反 3NF</li>
+<li><code>company_name</code> 依賴 <code>ticker</code> 而非 <code>order.id</code> → 違反 3NF</li>
+</ul>
+<h3>正規化做法</h3>
+<ul>
+<li><code>accounts</code>：帳戶屬性</li>
+<li><code>symbols</code>：標的屬性</li>
+<li><code>orders</code>：僅 FK + 委託自身欄位（side、quantity、unit_price）</li>
+</ul>
+<p>API 回應 DTO 可 JOIN 帶出 <code>accountNo</code>、<code>ticker</code> 供閱讀；<strong>持久層</strong>仍只存 FK。</p>
+<h2>4. 技術</h2>
+<ul>
+<li>Spring Boot 3.2、Java 21、JPA</li>
+<li>H2（dev/test）、PostgreSQL（prod）</li>
+<li>Port <strong>8095</strong></li>
+</ul>
+<h2>5. API</h2>
+<p>Base: <code>/api/v1</code></p>
+<p>詳見 <a href="README.html">README.md</a> 與 Swagger。</p>
+<h2>6. 測試 Case</h2>
+<table>
+<thead>
+<tr>
+  <th>ID</th>
+  <th>說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>RDBS-001</td>
+  <td>建立帳戶</td>
+</tr>
+<tr>
+  <td>RDBS-002</td>
+  <td>建立標的</td>
+</tr>
+<tr>
+  <td>RDBS-003</td>
+  <td>建立委託（1→N→1 連結）</td>
+</tr>
+<tr>
+  <td>RDBS-004</td>
+  <td>查帳戶含委託列表</td>
+</tr>
+<tr>
+  <td>RDBS-005</td>
+  <td>依 symbolId 查委託（N→1）</td>
+</tr>
+<tr>
+  <td>RDBS-006</td>
+  <td>404 找不到資源</td>
+</tr>
+</tbody>
+</table>
+<h2>7. 驗證</h2>
+<pre><code class="language-powershell">.\scripts\check.ps1
+</code></pre>
+
+  </main>
+  <footer>由 eos-minimal/hooks/md-to-companion-html 產生 · 請改 .md 後重跑腳本 · 勿當權威契約</footer>
+  <script>
+    mermaid.initialize({ startOnLoad: true, theme: "dark", securityLevel: "loose" });
+  </script>
+</body>
+</html>
